@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Fahad — WordPress Developer & Local SEO Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0d0c1a;
+    --bg-alt: #131226;
+    --card: #16152c;
+    --line: #26243f;
+    --ink: #f2f0fb;
+    --ink-dim: #9490b3;
+    --violet: #7c6cf0;
+    --violet-soft: #b4a7f5;
+    --violet-glow: rgba(124,108,240,0.35);
+    --green: #5ee6a0;
+    --mono: 'JetBrains Mono', monospace;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg); color:var(--ink); font-family:var(--body); line-height:1.6; overflow-x:hidden;}
+  ::selection{background:var(--violet); color:#fff;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 28px;}
+  section{position:relative; z-index:1;}
+
+  .grid-bg{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:64px 64px; opacity:0.22;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+  }
+
+  header{position:sticky; top:0; z-index:50; backdrop-filter:blur(12px); background:rgba(13,12,26,0.75); border-bottom:1px solid var(--line);}
+  nav{display:flex; align-items:center; justify-content:space-between; padding:18px 28px; max-width:1120px; margin:0 auto;}
+  .logo{font-family:var(--display); font-weight:700; font-size:18px; letter-spacing:-0.02em;}
+  .logo span{color:var(--violet-soft);}
+  .nav-links{display:flex; gap:28px; font-size:14px; color:var(--ink-dim);}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-cta{background:var(--violet); color:#fff; padding:9px 18px; border-radius:8px; font-size:14px; font-weight:600; transition:transform .15s ease, box-shadow .15s ease;}
+  .nav-cta:hover{transform:translateY(-1px); box-shadow:0 8px 20px var(--violet-glow);}
+  @media(max-width:820px){ .nav-links{display:none;} }
+
+  /* HERO */
+  .hero{padding:110px 0 80px; text-align:center;}
+  .eyebrow{
+    font-family:var(--mono); font-size:13px; color:var(--violet-soft); letter-spacing:0.08em; text-transform:uppercase;
+    display:inline-flex; align-items:center; gap:8px; border:1px solid var(--line); padding:6px 14px; border-radius:999px; margin-bottom:28px;
+  }
+  .eyebrow .dot{width:6px; height:6px; border-radius:50%; background:var(--green); box-shadow:0 0 8px var(--green);}
+  h1{font-family:var(--display); font-weight:700; font-size:clamp(36px,5.6vw,62px); letter-spacing:-0.03em; line-height:1.08; max-width:840px; margin:0 auto 22px;}
+  h1 .accent{color:var(--violet-soft);}
+  .hero-sub{max-width:600px; margin:0 auto 40px; color:var(--ink-dim); font-size:18px;}
+  .hero-ctas{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-bottom:60px;}
+  .btn-primary{background:var(--violet); color:#fff; padding:14px 26px; border-radius:10px; font-weight:600; font-size:15px; display:inline-flex; align-items:center; gap:8px; transition:transform .15s ease, box-shadow .15s ease;}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 10px 26px var(--violet-glow);}
+  .btn-ghost{border:1px solid var(--line); color:var(--ink); padding:14px 26px; border-radius:10px; font-weight:600; font-size:15px; transition:border-color .15s ease, background .15s ease;}
+  .btn-ghost:hover{border-color:var(--violet-soft); background:var(--card);}
+
+  .hero-stats{display:flex; gap:0; justify-content:center; flex-wrap:wrap; max-width:760px; margin:0 auto;}
+  .hstat{padding:0 32px; border-left:1px solid var(--line);}
+  .hstat:first-child{border-left:none;}
+  .hstat b{display:block; font-family:var(--display); font-size:clamp(24px,3vw,32px); color:var(--violet-soft);}
+  .hstat span{font-size:12px; color:var(--ink-dim);}
+  @media(max-width:640px){ .hstat{border-left:none; border-top:1px solid var(--line); padding:16px 0; width:50%;} }
+
+  .section-head{max-width:640px; margin:0 auto 52px; text-align:center;}
+  .section-tag{font-family:var(--mono); font-size:12px; color:var(--violet-soft); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:14px; display:block;}
+  .section-head h2{font-family:var(--display); font-size:clamp(28px,4vw,38px); letter-spacing:-0.02em; margin-bottom:14px;}
+  .section-head p{color:var(--ink-dim); font-size:16px;}
+
+  /* EXPERIENCE — WordPress then Local SEO */
+  .experience{padding:100px 0;}
+  .exp-block{
+    display:grid; grid-template-columns:220px 1fr; gap:48px;
+    padding:44px 0; border-top:1px solid var(--line);
+  }
+  .exp-block:last-child{border-bottom:1px solid var(--line);}
+  .exp-meta{display:flex; flex-direction:column; gap:6px;}
+  .exp-years{font-family:var(--display); font-size:44px; color:var(--violet-soft); font-weight:700; line-height:1;}
+  .exp-years span{font-size:14px; font-family:var(--body); color:var(--ink-dim); display:block; margin-top:6px; font-weight:400;}
+  .exp-body h3{font-family:var(--display); font-size:24px; margin-bottom:12px; letter-spacing:-0.01em;}
+  .exp-body p{color:var(--ink-dim); font-size:15px; max-width:600px; margin-bottom:18px;}
+  .exp-list{display:flex; flex-wrap:wrap; gap:10px;}
+  .exp-tag{font-family:var(--mono); font-size:12px; color:var(--violet-soft); border:1px solid var(--line); padding:5px 12px; border-radius:7px;}
+  @media(max-width:720px){ .exp-block{grid-template-columns:1fr; gap:16px;} }
+
+  /* STACK */
+  .stack{padding:100px 0; background:var(--bg-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .stack-grid{display:grid; grid-template-columns:repeat(8,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:16px; overflow:hidden;}
+  .stack-item{background:var(--bg); padding:24px 12px; display:flex; align-items:center; justify-content:center; transition:background .2s ease;}
+  .stack-item:hover{background:var(--card);}
+  .stack-item span{font-family:var(--display); font-size:15px; font-weight:600; color:var(--ink);}
+  @media(max-width:820px){ .stack-grid{grid-template-columns:repeat(4,1fr);} }
+  @media(max-width:480px){ .stack-grid{grid-template-columns:repeat(3,1fr);} }
+
+  /* SERVICES */
+  .services{padding:100px 0;}
+  .service-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:16px; overflow:hidden;}
+  .service-card{background:var(--bg); padding:32px 28px;}
+  .service-card .ic{width:40px; height:40px; border-radius:10px; background:rgba(124,108,240,0.12); display:flex; align-items:center; justify-content:center; margin-bottom:18px;}
+  .service-card .ic svg{width:20px; height:20px; stroke:var(--violet-soft);}
+  .service-card h3{font-family:var(--display); font-size:18px; margin-bottom:8px;}
+  .service-card p{color:var(--ink-dim); font-size:14px;}
+  @media(max-width:820px){ .service-grid{grid-template-columns:1fr;} }
+
+  /* PORTFOLIO */
+  .portfolio{padding:100px 0; background:var(--bg-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .port-list{display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:16px; overflow:hidden;}
+  .port-row{background:var(--bg); padding:26px 30px; display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:26px; transition:background .2s ease;}
+  .port-row:hover{background:var(--card);}
+  .port-mark{width:42px; height:42px; border-radius:10px; background:linear-gradient(135deg, var(--violet), #4b3fb0); display:flex; align-items:center; justify-content:center; font-family:var(--display); font-weight:700; color:#fff; font-size:15px; flex-shrink:0;}
+  .port-info h3{font-family:var(--display); font-size:17px; margin-bottom:4px;}
+  .port-info p{color:var(--ink-dim); font-size:14px;}
+  .port-link{font-family:var(--mono); font-size:13px; color:var(--violet-soft); display:flex; align-items:center; gap:6px; white-space:nowrap;}
+  .port-row:hover .port-link{color:var(--ink);}
+  @media(max-width:640px){ .port-row{grid-template-columns:auto 1fr; row-gap:10px;} .port-link{grid-column:1/-1;} }
+
+  /* HIRE ME */
+  .hire{padding:100px 0;}
+  .hire-grid{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:16px; overflow:hidden; max-width:720px; margin:0 auto;}
+  .hire-card{background:var(--bg); padding:36px 32px; text-align:center; transition:background .2s ease;}
+  .hire-card:hover{background:var(--card);}
+  .hire-card .platform{font-family:var(--display); font-size:22px; margin-bottom:8px;}
+  .hire-card p{color:var(--ink-dim); font-size:14px; margin-bottom:20px;}
+  .hire-btn{display:inline-block; border:1px solid var(--violet-soft); color:var(--violet-soft); padding:10px 22px; border-radius:8px; font-size:14px; font-weight:600; transition:all .15s ease;}
+  .hire-btn:hover{background:var(--violet); color:#fff; border-color:var(--violet);}
+  @media(max-width:560px){ .hire-grid{grid-template-columns:1fr;} }
+
+  /* CONTACT / CTA */
+  .cta{padding:110px 0; text-align:center; background:radial-gradient(ellipse 60% 100% at 50% 100%, var(--violet-glow), transparent);}
+  .cta h2{font-family:var(--display); font-size:clamp(28px,5vw,44px); letter-spacing:-0.02em; margin-bottom:36px;}
+  .contact-grid{display:flex; justify-content:center; gap:40px; flex-wrap:wrap; margin-bottom:40px;}
+  .contact-item{text-align:left;}
+  .contact-item .label{font-family:var(--mono); font-size:11px; color:var(--violet-soft); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px;}
+  .contact-item .val{font-size:16px; font-weight:500;}
+  .whatsapp-btn{display:inline-flex; align-items:center; gap:10px; background:var(--violet); color:#fff; padding:16px 32px; border-radius:12px; font-weight:600; font-size:16px; transition:transform .15s ease, box-shadow .15s ease;}
+  .whatsapp-btn:hover{transform:translateY(-2px); box-shadow:0 14px 34px var(--violet-glow);}
+
+  footer{border-top:1px solid var(--line); padding:28px 0; display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--ink-dim); flex-wrap:wrap; gap:12px;}
+
+  @media (prefers-reduced-motion: reduce){ *{animation:none !important; transition:none !important;} }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<header>
+  <nav>
+    <div class="logo">M<span>.</span>Fahad</div>
+    <div class="nav-links">
+      <a href="#experience">Experience</a>
+      <a href="#stack">Stack</a>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+    </div>
+    <a href="#contact" class="nav-cta">Hire me</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span> Available for new projects</div>
+    <h1>WordPress developer & <span class="accent">local SEO</span> specialist from Faisalabad, Pakistan</h1>
+    <p class="hero-sub">5 years building WordPress websites, 2 years turning them into businesses that actually rank on Google. 50+ business websites built and counting.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">Get in touch →</a>
+      <a href="#work" class="btn-ghost">See my work</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><b>5 yrs</b><span>WordPress development</span></div>
+      <div class="hstat"><b>2 yrs</b><span>Local SEO</span></div>
+      <div class="hstat"><b>50+</b><span>Business websites built</span></div>
+      <div class="hstat"><b>3</b><span>Markets — US, UK, UAE</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="experience" id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">Experience</span>
+      <h2>What I've spent my time getting good at</h2>
+    </div>
+
+    <div class="exp-block">
+      <div class="exp-meta">
+        <div class="exp-years">05<span>Years in WordPress</span></div>
+      </div>
+      <div class="exp-body">
+        <h3>WordPress Development</h3>
+        <p>I've built 50+ business websites on WordPress, from custom Elementor and Gutenberg builds to speed-optimized homepages, WooCommerce setups, and full site recoveries. I write the PHP and JavaScript to make WordPress do things it doesn't do out of the box, not just assemble page builder templates.</p>
+        <div class="exp-list">
+          <span class="exp-tag">Elementor & Gutenberg</span>
+          <span class="exp-tag">Custom PHP</span>
+          <span class="exp-tag">REST API</span>
+          <span class="exp-tag">WooCommerce</span>
+          <span class="exp-tag">Speed Optimization</span>
+          <span class="exp-tag">Malware Removal</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-block">
+      <div class="exp-meta">
+        <div class="exp-years">02<span>Years in Local SEO</span></div>
+      </div>
+      <div class="exp-body">
+        <h3>Local SEO</h3>
+        <p>Building the site is half the job. The other half is making sure it ranks. I handle Google Business Profile setup and optimization, on-page SEO, schema markup, local citation building, and content silos built specifically to rank home-service businesses in their city.</p>
+        <div class="exp-list">
+          <span class="exp-tag">Google Business Profile</span>
+          <span class="exp-tag">On-Page SEO</span>
+          <span class="exp-tag">Schema Markup</span>
+          <span class="exp-tag">Content Silos</span>
+          <span class="exp-tag">Rank Math</span>
+          <span class="exp-tag">Citation Building</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stack" id="stack">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">Tech stack</span>
+      <h2>Tools I build with</h2>
+    </div>
+    <div class="stack-grid">
+      <div class="stack-item"><span>HTML</span></div>
+      <div class="stack-item"><span>CSS</span></div>
+      <div class="stack-item"><span>PHP</span></div>
+      <div class="stack-item"><span>JavaScript</span></div>
+      <div class="stack-item"><span>React</span></div>
+      <div class="stack-item"><span>WordPress</span></div>
+      <div class="stack-item"><span>Shopify</span></div>
+      <div class="stack-item"><span>Wix</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">Services</span>
+      <h2>What I fix and build</h2>
+    </div>
+    <div class="service-grid">
+      <div class="service-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <h3>Speed Optimization</h3>
+        <p>Real Core Web Vitals fixes — image lazy-loading, script cleanup, caching, and hosting-level tuning to get your PageSpeed score where it should be.</p>
+      </div>
+      <div class="service-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+        <h3>Website Error Fixing</h3>
+        <p>White screens, plugin conflicts, broken layouts, PHP errors — I debug and fix issues that are actually costing you visitors and sales.</p>
+      </div>
+      <div class="service-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5.5 3.8 9.7 8 10 4.2-.3 8-4.5 8-10V6l-8-4z"/></svg></div>
+        <h3>Malware Removal</h3>
+        <p>Full hack recovery — spam injection cleanup, backdoor removal, plugin vulnerability patching, and hardening so it doesn't happen again.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio" id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">Selected work</span>
+      <h2>Sites I've built and ranked</h2>
+    </div>
+    <div class="port-list">
+      <div class="port-row">
+        <div class="port-mark">K</div>
+        <div class="port-info"><h3>King Movers Dubai</h3><p>Full-service moving company — content silos, technical SEO, speed-optimized homepage.</p></div>
+        <a href="https://kingmoversdubai.com" target="_blank" rel="noopener" class="port-link">kingmoversdubai.com ↗</a>
+      </div>
+      <div class="port-row">
+        <div class="port-mark">N</div>
+        <div class="port-info"><h3>NIAB</h3><p>Content hub with brand-price guides and interactive calculators built for organic growth.</p></div>
+        <a href="https://niab.pk" target="_blank" rel="noopener" class="port-link">niab.pk ↗</a>
+      </div>
+      <div class="port-row">
+        <div class="port-mark">L</div>
+        <div class="port-info"><h3>Locksmith Farmington NM</h3><p>Rank-and-rent build — full site, service silos, and schema-marked content.</p></div>
+        <a href="https://locksmithfarmingtonnm.com" target="_blank" rel="noopener" class="port-link">locksmithfarmingtonnm.com ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hire">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">Hire me</span>
+      <h2>Find me on</h2>
+    </div>
+    <div class="hire-grid">
+      <div class="hire-card">
+        <div class="platform">Upwork</div>
+        <p>Full project history & client reviews</p>
+        <a href="https://upwork.com/freelancers/muhammadfahad6" target="_blank" rel="noopener" class="hire-btn">View Profile ↗</a>
+      </div>
+      <div class="hire-card">
+        <div class="platform">Fiverr</div>
+        <p>Local SEO & WordPress gigs</p>
+        <a href="https://www.fiverr.com/users/fahad444/" target="_blank" rel="noopener" class="hire-btn">View Profile ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="wrap">
+    <h2>Let's talk about your website</h2>
+    <div class="contact-grid">
+      <div class="contact-item"><div class="label">Phone / WhatsApp</div><div class="val">+92 313 7152825</div></div>
+      <div class="contact-item"><div class="label">Email</div><div class="val">fahad04gc@gmail.com</div></div>
+      <div class="contact-item"><div class="label">Location</div><div class="val">Faisalabad, Pakistan</div></div>
+    </div>
+    <a href="https://wa.me/923137152825" target="_blank" rel="noopener" class="whatsapp-btn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.16c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.11.11-1.79-.11-.41-.13-.94-.31-1.62-.6-2.86-1.24-4.72-4.12-4.86-4.31-.14-.19-1.16-1.54-1.16-2.94s.73-2.08 1-2.37c.26-.28.57-.35.76-.35h.55c.18 0 .41-.07.64.49.24.58.81 2 .88 2.15.07.15.11.32.02.51-.09.19-.14.31-.28.48-.14.16-.29.36-.42.49-.14.13-.28.28-.12.55.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.28.14.44.12.61-.07.16-.19.7-.82.88-1.1.19-.28.37-.23.62-.14.26.09 1.63.77 1.91.91.28.14.47.21.53.32.07.12.07.65-.17 1.33z"/></svg>
+      Message me on WhatsApp
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:12px;">
+    <span>© Muhammad Fahad — WordPress & SEO Specialist</span>
+    <span>Faisalabad, Pakistan</span>
+  </div>
+</footer>
+
+</body>
+</html>
